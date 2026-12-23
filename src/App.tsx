@@ -261,12 +261,32 @@ export function App() {
     { id: 'review', label: '오답·복습', icon: Bookmark, badge: dueCount > 0 ? dueCount : undefined },
   ];
 
+  if (!dataset) {
+    return (
+      <div className="app-shell">
+        <main className="main-content">
+          {loadError && (
+            <div className="panel" style={{ color: 'var(--red)', maxWidth: 420, margin: '64px auto 0' }}>
+              데이터를 불러오지 못했어요: {loadError}
+            </div>
+          )}
+          {!loadError && !needsUnlock && (
+            <div className="panel" style={{ textAlign: 'center', color: 'var(--muted)', padding: 40, maxWidth: 420, margin: '64px auto 0' }}>
+              불러오는 중이에요...
+            </div>
+          )}
+          {!loadError && needsUnlock && <UnlockScreen onUnlock={handleUnlock} />}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
         <button className="brand" onClick={() => setActiveTab('home')}>
           <span className="brand-mark">30</span>
-          <span>TOEIC VOCA</span>
+          <span>VOCA 30</span>
         </button>
 
         <div className="topbar-right">
@@ -324,21 +344,7 @@ export function App() {
         </aside>
 
         <main className="main-content">
-          {loadError && (
-            <div className="panel" style={{ color: 'var(--red)' }}>
-              데이터를 불러오지 못했어요: {loadError}
-            </div>
-          )}
-
-          {!dataset && !loadError && !needsUnlock && (
-            <div className="panel" style={{ textAlign: 'center', color: 'var(--muted)', padding: 40 }}>
-              노랭이 30일 단어 데이터를 불러오는 중이에요...
-            </div>
-          )}
-
-          {!dataset && !loadError && needsUnlock && <UnlockScreen onUnlock={handleUnlock} />}
-
-          {dataset && activeTab === 'home' && (
+          {activeTab === 'home' && (
             <HomeView
               dataset={dataset}
               progress={persisted.progress}

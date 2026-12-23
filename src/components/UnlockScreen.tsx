@@ -26,7 +26,7 @@ export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
   };
 
   return (
-    <div style={{ maxWidth: 420, margin: '48px auto 0' }}>
+    <div style={{ maxWidth: 400, margin: '72px auto 0', padding: '0 16px' }}>
       <form className="panel" onSubmit={(e) => void handleSubmit(e)}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: 20 }}>
           <div
@@ -43,14 +43,14 @@ export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
           >
             <Lock size={24} />
           </div>
-          <h2 className="section-title">TOEIC VOCA 30 잠금 해제</h2>
+          <h2 className="section-title">개인 학습 앱 잠금 해제</h2>
           <p className="section-sub" style={{ marginTop: 6 }}>
-            노랭이 단어 데이터는 AES-256으로 보호돼 있어요. 이 기기에서 한 번만 비밀번호를 입력하면 다음부터 자동으로 열려요.
+            이 기기에서 비밀번호를 한 번만 입력하면 이후에는 자동으로 열려요.
           </p>
         </div>
 
         <div className="field">
-          <label>잠금 해제 비밀번호</label>
+          <label>비밀번호</label>
           <div style={{ display: 'flex', gap: 6 }}>
             <input
               type={show ? 'text' : 'password'}
@@ -80,7 +80,7 @@ export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
         )}
 
         <button className="btn btn-primary" style={{ width: '100%', padding: 13 }} disabled={busy || !pass.trim()}>
-          {busy ? '복호화하는 중...' : '잠금 해제하고 시작하기'}
+          {busy ? '확인하는 중...' : '잠금 해제'}
         </button>
       </form>
     </div>

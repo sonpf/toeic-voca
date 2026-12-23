@@ -13,11 +13,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'data/voca.enc.json'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'robots.txt', 'data/voca.enc.json'],
       manifest: {
-        name: 'TOEIC VOCA 30 · 노랭이 워드마스터',
-        short_name: 'TOEIC VOCA',
-        description: '토익 노랭이 30일 2,078단어 워드마스터 학습앱',
+        name: 'VOCA 30',
+        short_name: 'VOCA 30',
+        description: 'Personal flashcard study app',
         theme_color: '#111214',
         background_color: '#111214',
         display: 'standalone',
