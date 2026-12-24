@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Lock } from 'lucide-react';
+import { Download, Eye, EyeOff, Lock } from 'lucide-react';
 
 interface UnlockScreenProps {
   onUnlock: (passphrase: string) => Promise<void>;
+  canInstall: boolean;
+  isInstalled: boolean;
+  manualGuide: string;
+  onInstall: () => void;
 }
 
-export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
+export function UnlockScreen({ onUnlock, canInstall, isInstalled, manualGuide, onInstall }: UnlockScreenProps) {
   const [pass, setPass] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,6 +87,32 @@ export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
         <button className="btn btn-primary" style={{ width: '100%', padding: 13 }} disabled={busy || !pass.trim()}>
           {busy ? '확인하는 중...' : '잠금 해제'}
         </button>
+
+        {!isInstalled && (
+          <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--border)', textAlign: 'center' }}>
+            {canInstall ? (
+              <button type="button" className="btn" style={{ width: '100%' }} onClick={onInstall}>
+                <Download size={14} /> 이 기기에 앱으로 설치하기
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ width: '100%' }}
+                  onClick={() => setShowGuide((v) => !v)}
+                >
+                  <Download size={13} /> 기기에 앱 설치하는 법 보기
+                </button>
+                {showGuide && (
+                  <p className="section-sub" style={{ marginTop: 10, textAlign: 'left', lineHeight: 1.55 }}>
+                    {manualGuide}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        )}
       </form>
     </div>
   );

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   CheckCircle2,
+  Download,
   Headphones,
   Home,
   Layers,
@@ -37,8 +38,10 @@ import { ListenView } from './components/ListenView';
 import { ReviewView } from './components/ReviewView';
 import { SettingsView } from './components/SettingsView';
 import { UnlockScreen } from './components/UnlockScreen';
+import { usePwaInstall } from './lib/pwaInstall';
 
 export function App() {
+  const pwa = usePwaInstall();
   const [envelope, setEnvelope] = useState<EncryptedEnvelope | null>(null);
   const [dataset, setDataset] = useState<VocaDataset | null>(null);
   const [needsUnlock, setNeedsUnlock] = useState(false);
@@ -261,6 +264,15 @@ export function App() {
     { id: 'review', label: '오답·복습', icon: Bookmark, badge: dueCount > 0 ? dueCount : undefined },
   ];
 
+  const handleInstallClick = useCallback(async () => {
+    const res = await pwa.promptInstall();
+    if (res === 'accepted') {
+      showToast('앱 설치를 시작했어요.');
+    } else if (res === 'manual') {
+      showToast(pwa.manualGuide);
+    }
+  }, [pwa, showToast]);
+
   if (!dataset) {
     return (
       <div className="app-shell">
@@ -275,8 +287,17 @@ export function App() {
               불러오는 중이에요...
             </div>
           )}
-          {!loadError && needsUnlock && <UnlockScreen onUnlock={handleUnlock} />}
+          {!loadError && needsUnlock && (
+            <UnlockScreen
+              onUnlock={handleUnlock}
+              canInstall={pwa.canPrompt}
+              isInstalled={pwa.isInstalled}
+              manualGuide={pwa.manualGuide}
+              onInstall={() => void handleInstallClick()}
+            />
+          )}
         </main>
+        {toast && <div className="toast">{toast}</div>}
       </div>
     );
   }
@@ -290,6 +311,14 @@ export function App() {
         </button>
 
         <div className="topbar-right">
+          {!pwa.isInstalled && (
+            <button
+              className={`btn btn-sm ${pwa.canPrompt ? 'btn-primary' : ''}`}
+              onClick={() => void handleInstallClick()}
+            >
+              <Download size={13} /> 앱 설치
+            </button>
+          )}
           <span className="pill">{dday >= 0 ? `D-${dday}` : `D+${Math.abs(dday)}`}</span>
           <button
             className="icon-btn"
@@ -424,6 +453,10 @@ export function App() {
                 }))
               }
               onLockDevice={handleLockDevice}
+              canInstall={pwa.canPrompt}
+              isInstalled={pwa.isInstalled}
+              manualGuide={pwa.manualGuide}
+              onInstall={() => void handleInstallClick()}
               onToast={showToast}
             />
           )}

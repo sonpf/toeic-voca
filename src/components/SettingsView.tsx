@@ -10,6 +10,10 @@ interface SettingsViewProps {
   onReplaceState: (next: PersistedState) => void;
   onResetProgress: () => void;
   onLockDevice: () => void;
+  canInstall: boolean;
+  isInstalled: boolean;
+  manualGuide: string;
+  onInstall: () => void;
   onToast: (msg: string) => void;
 }
 
@@ -19,6 +23,10 @@ export function SettingsView({
   onReplaceState,
   onResetProgress,
   onLockDevice,
+  canInstall,
+  isInstalled,
+  manualGuide,
+  onInstall,
   onToast,
 }: SettingsViewProps) {
   const { settings } = state;
@@ -85,6 +93,22 @@ export function SettingsView({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 680 }}>
+      <section className="panel">
+        <h2 className="section-title" style={{ marginBottom: 6 }}>앱 설치 (오프라인 사용)</h2>
+        {isInstalled ? (
+          <p className="section-sub">이미 앱 모드로 설치되어 실행 중이에요.</p>
+        ) : (
+          <>
+            <p className="section-sub" style={{ marginBottom: 12 }}>{manualGuide}</p>
+            {canInstall && (
+              <button className="btn btn-primary" onClick={onInstall}>
+                <Download size={15} /> 지금 이 기기에 앱 설치하기
+              </button>
+            )}
+          </>
+        )}
+      </section>
+
       <section className="panel">
         <h2 className="section-title" style={{ marginBottom: 12 }}>화면과 학습 기본값</h2>
 
